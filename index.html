@@ -1,157 +1,476 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IDRASH</title>
+<title>IDRASH | News & Analysis</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    color: #171717;
-}
-
-header {
-    background: #111;
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
-}
-
-header h1 {
-    font-size: 30px;
-    letter-spacing: 3px;
-}
-
-header p {
-    color: #bbb;
-    margin-top: 10px;
-    font-size: 12px;
-}
-
-nav {
-    background: #242424;
-    padding: 15px;
-    text-align: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 8px;
-    font-size: 13px;
-}
-
-main {
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
-}
-
-.hero {
-    background: white;
-    padding: 30px 20px;
-    border-left: 5px solid #b21f2d;
-    margin-bottom: 25px;
-}
-
-.hero h2 {
-    font-size: 25px;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #666;
-    line-height: 1.7;
-}
-
-h2.section {
-    margin: 25px 0 15px;
-    border-bottom: 2px solid #222;
-    padding-bottom: 10px;
-}
-
-.article {
-    background: white;
-    padding: 22px;
-    margin-bottom: 15px;
-    border-radius: 5px;
-}
-
-.article h3 {
-    margin-bottom: 10px;
-}
-
-.article p {
-    color: #666;
-    line-height: 1.6;
-}
-
-footer {
-    background: #111;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin-top: 35px;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f4f4;color:#171717}
+header{background:#111;color:white;text-align:center;padding:30px 15px}
+header h1{font-size:30px;letter-spacing:3px}
+header p{color:#bbb;margin-top:10px;font-size:12px}
+nav{background:#242424;padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px;font-size:13px}
+main{max-width:900px;margin:auto;padding:20px}
+.hero{background:white;padding:30px 20px;border-left:5px solid #b21f2d;margin-bottom:25px}
+.hero h2{font-size:25px;margin-bottom:12px}
+.hero p{color:#666;line-height:1.7}
+h2.section{margin:25px 0 15px;border-bottom:2px solid #222;padding-bottom:10px}
+.article{background:white;padding:22px;margin-bottom:15px;border-radius:5px}
+.article h3{margin-bottom:10px}
+.article p{color:#666;line-height:1.6}
+.article button{border:0;background:none;text-align:left;width:100%;font:inherit;cursor:pointer}
+.article button h3{color:#171717}
+.category{font-size:11px;color:#b21f2d;font-weight:bold;margin-bottom:8px}
+.empty{text-align:center;padding:30px;color:#777;background:white}
+footer{background:#111;color:white;text-align:center;padding:25px;margin-top:35px}
+#adminPanel{display:none;background:white;padding:22px;margin:20px auto;border:1px solid #ddd;border-radius:6px}
+#adminPanel h2{margin-bottom:18px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccc;border-radius:4px;font-size:15px}
+textarea{min-height:180px;resize:vertical}
+button.action{background:#171717;color:white;padding:11px 17px;border:0;border-radius:4px;margin:5px 5px 5px 0;cursor:pointer}
+button.publish{background:#b21f2d}
+button.danger{background:#a11}
+button:disabled{opacity:.5}
+#message{margin:12px 0;color:#555;font-size:14px}
+.adminPost{border-top:1px solid #ddd;padding:14px 0}
+.adminPost button{margin-top:8px}
+#detail{display:none;position:fixed;inset:0;background:#0009;z-index:10;overflow:auto;padding:20px}
+#detailBox{background:white;max-width:750px;margin:30px auto;padding:25px;border-radius:5px}
+#detailContent{white-space:pre-wrap;line-height:1.8;color:#444;margin-top:20px}
+.close{float:right;background:#222;color:white;border:0;padding:8px 12px;cursor:pointer}
+.hidden{display:none!important}
+@media(max-width:600px){nav a{display:inline-block;margin:7px;font-size:12px}.hero h2{font-size:21px}}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>IDRASH</h1>
-  <p>Built by Rashidul Islam</p>
-    <p>NEWS • POLITICS • ANALYSIS</p>
+<h1>IDRASH</h1>
+<p>Built by Rashidul Islam</p>
+<p>NEWS • POLITICS • ANALYSIS</p>
 </header>
 
 <nav>
-    <a href="#">Home</a>
-    <a href="#">World</a>
-    <a href="#">Politics</a>
-    <a href="#">Analysis</a>
-    <a href="#">History</a>
+<a href="#home">Home</a>
+<a href="#latest">Latest</a>
+<a href="#admin" onclick="showAdmin()">Admin</a>
 </nav>
 
-<main>
+<main id="home">
 
-    <section class="hero">
-        <h2>Understand the World Beyond Headlines.</h2>
-        <p>
-        Independent perspectives, international affairs,
-        political analysis and historical insights.
-        </p>
-    </section>
+<section class="hero">
+<h2>Understand the World Beyond Headlines.</h2>
+<p>Independent perspectives, international affairs, political analysis and historical insights.</p>
+</section>
 
-    <h2 class="section">Latest Stories</h2>
+<h2 class="section" id="latest">Latest Stories</h2>
+<div id="publicPosts">
+<div class="empty">Loading stories...</div>
+</div>
 
-    <article class="article">
-        <h3>International Politics</h3>
-        <p>Explore global power, diplomacy and international relations.</p>
-    </article>
+<section id="adminPanel">
 
-    <article class="article">
-        <h3>Bangladesh Affairs</h3>
-        <p>Understand the politics, economy and society of Bangladesh.</p>
-    </article>
+<div id="loginSection">
+<h2>Admin Login</h2>
+<p>Sign in to manage IDRASH.</p>
 
-    <article class="article">
-        <h3>History & Books</h3>
-        <p>Discover historical events, ideas and influential books.</p>
-    </article>
+<label>Email</label>
+<input type="email" id="email" placeholder="Your admin email">
+
+<label>Password</label>
+<input type="password" id="password" placeholder="Your password">
+
+<button class="action" id="loginBtn" onclick="login()">Login</button>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<h2>IDRASH Admin Dashboard</h2>
+<p id="welcome"></p>
+<p id="roleInfo"></p>
+
+<hr style="margin:15px 0">
+
+<h3>New / Edit Post</h3>
+
+<form id="postForm">
+
+<label>Post Title</label>
+<input id="postTitle" type="text" required placeholder="Write title">
+
+<label>Category</label>
+<select id="postCategory">
+<option>Politics</option>
+<option>World</option>
+<option>Bangladesh</option>
+<option>Analysis</option>
+<option>History</option>
+<option>Books</option>
+</select>
+
+<label>Article Content</label>
+<textarea id="postContent" required placeholder="Write your article here..."></textarea>
+
+<button type="button" class="action publish" onclick="savePost('published')">Publish</button>
+<button type="button" class="action" onclick="savePost('draft')">Save Draft</button>
+<button type="button" class="action" onclick="resetForm()">Clear</button>
+
+</form>
+
+<p id="message"></p>
+
+<hr style="margin:20px 0">
+
+<h3>Manage Posts</h3>
+<div id="adminPosts">Loading...</div>
+
+<button class="action" onclick="logout()">Logout</button>
+</div>
+</section>
 
 </main>
 
+<div id="detail">
+<div id="detailBox">
+<button class="close" onclick="closeDetail()">Close</button>
+<div style="clear:both"></div>
+<p id="detailCategory" class="category"></p>
+<h2 id="detailTitle"></h2>
+<div id="detailContent"></div>
+</div>
+</div>
+
 <footer>
-    © 2026 THE OBSERVER. All Rights Reserved.
+© 2026 IDRASH. All Rights Reserved.
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+// SUPABASE CONNECTION
+// Replace these two values with your own.
+
+const SUPABASE_URL = "https://luzjluceslduqsucgoyq.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_9HH_Ny9w4THkZMkVehhTWg_crWsgi4S";
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+let currentUser = null;
+let currentRole = null;
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+function showAdmin(){
+$("adminPanel").style.display = "block";
+$("adminPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g, c => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[c]);
+}
+
+function showMessage(message){
+$("message").textContent = message;
+}
+
+function resetForm(){
+$("postForm").reset();
+editingId = null;
+showMessage("");
+}
+
+async function loadPublicPosts(){
+
+const {data,error} = await db
+.from("posts")
+.select("id,title,category,content,created_at")
+.eq("status","published")
+.order("created_at",{ascending:false});
+
+if(error){
+$("publicPosts").innerHTML =
+'<div class="empty">Unable to load stories. Please try again later.</div>';
+return;
+}
+
+if(!data || data.length === 0){
+$("publicPosts").innerHTML =
+'<div class="empty">No published stories yet.</div>';
+return;
+}
+
+$("publicPosts").innerHTML = data.map(post => `
+<article class="article">
+<button onclick="openPost(${Number(post.id)})">
+<div class="category">${escapeHTML(post.category)}</div>
+<h3>${escapeHTML(post.title)}</h3>
+<p>${escapeHTML(post.content.slice(0,160))}...</p>
+</button>
+</article>
+`).join("");
+
+window.publicPostsData = data;
+}
+
+function openPost(id){
+
+const post = (window.publicPostsData || [])
+.find(p => Number(p.id) === Number(id));
+
+if(!post) return;
+
+$("detailCategory").textContent = post.category || "";
+$("detailTitle").textContent = post.title;
+$("detailContent").textContent = post.content;
+$("detail").style.display = "block";
+}
+
+function closeDetail(){
+$("detail").style.display = "none";
+}
+
+async function login(){
+
+const email = $("email").value.trim();
+const password = $("password").value;
+
+if(!email || !password){
+alert("Enter email and password.");
+return;
+}
+
+$("loginBtn").disabled = true;
+
+const {data,error} = await db.auth.signInWithPassword({
+email,
+password
+});
+
+$("loginBtn").disabled = false;
+
+if(error){
+alert(error.message);
+return;
+}
+
+currentUser = data.user;
+await checkRole();
+}
+
+async function checkRole(){
+
+const {data,error} = await db
+.from("profiles")
+.select("role")
+.eq("id",currentUser.id)
+.single();
+
+if(error || !data){
+alert("Your account has no valid role.");
+await db.auth.signOut();
+currentUser = null;
+return;
+}
+
+currentRole = data.role;
+
+if(!["owner","editor"].includes(currentRole)){
+alert("Access denied.");
+await db.auth.signOut();
+currentUser = null;
+return;
+}
+
+$("loginSection").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+
+$("welcome").textContent = "Welcome: " + currentUser.email;
+$("roleInfo").textContent = "Role: " + currentRole.toUpperCase();
+
+await loadAdminPosts();
+}
+
+async function savePost(status){
+
+if(!currentUser){
+alert("Please login first.");
+return;
+}
+
+const title = $("postTitle").value.trim();
+const category = $("postCategory").value;
+const content = $("postContent").value.trim();
+
+if(!title || !content){
+showMessage("Please enter title and article content.");
+return;
+}
+
+const slug = title.toLowerCase()
+.replace(/[^a-z0-9]+/g,"-")
+.replace(/^-|-$/g,"") + "-" + Date.now();
+
+const postData = {
+title,
+category,
+content,
+status,
+updated_at:new Date().toISOString()
+};
+
+let result;
+
+if(editingId){
+
+result = await db
+.from("posts")
+.update(postData)
+.eq("id",editingId);
+
+}else{
+
+result = await db
+.from("posts")
+.insert([{
+...postData,
+slug
+}]);
+}
+
+if(result.error){
+showMessage("Error: " + result.error.message);
+return;
+}
+
+showMessage(status === "published" ?
+"Post published successfully!" :
+"Draft saved successfully!");
+
+resetForm();
+await loadAdminPosts();
+await loadPublicPosts();
+}
+
+async function loadAdminPosts(){
+
+const {data,error} = await db
+.from("posts")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error){
+$("adminPosts").textContent = error.message;
+return;
+}
+
+window.adminPostsData = data || [];
+
+if(!data || data.length === 0){
+$("adminPosts").innerHTML = "<p>No posts yet.</p>";
+return;
+}
+
+$("adminPosts").innerHTML = data.map(post => `
+<div class="adminPost">
+<strong>${escapeHTML(post.title)}</strong>
+<p>Category: ${escapeHTML(post.category)}</p>
+<p>Status: ${escapeHTML(post.status)}</p>
+<button class="action" onclick="editPost(${Number(post.id)})">Edit</button>
+${currentRole === "owner" ?
+`<button class="action danger" onclick="deletePost(${Number(post.id)})">Delete</button>` : ""}
+</div>
+`).join("");
+}
+
+function editPost(id){
+
+const post = (window.adminPostsData || [])
+.find(p => Number(p.id) === Number(id));
+
+if(!post) return;
+
+editingId = post.id;
+
+$("postTitle").value = post.title;
+$("postCategory").value = post.category || "Politics";
+$("postContent").value = post.content;
+
+showMessage("Editing: " + post.title);
+$("postForm").scrollIntoView({behavior:"smooth"});
+}
+
+async function deletePost(id){
+
+if(currentRole !== "owner"){
+alert("Only the owner can delete posts.");
+return;
+}
+
+if(!confirm("Are you sure you want to delete this post?")){
+return;
+}
+
+const {error} = await db
+.from("posts")
+.delete()
+.eq("id",id);
+
+if(error){
+showMessage("Delete failed: " + error.message);
+return;
+}
+
+showMessage("Post deleted.");
+await loadAdminPosts();
+await loadPublicPosts();
+}
+
+async function logout(){
+
+await db.auth.signOut();
+
+currentUser = null;
+currentRole = null;
+
+$("dashboard").classList.add("hidden");
+$("loginSection").classList.remove("hidden");
+
+$("email").value = "";
+$("password").value = "";
+
+showMessage("Logged out successfully.");
+}
+
+async function checkExistingSession(){
+
+const {data} = await db.auth.getSession();
+
+if(data.session){
+currentUser = data.session.user;
+await checkRole();
+}
+}
+
+loadPublicPosts();
+checkExistingSession();
+
+</script>
 
 </body>
 </html>
